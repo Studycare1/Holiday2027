@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Panel - बिहार अवकाश 2027</title>
+  <link rel="stylesheet" href="admin.css"/>
+</head>
+<body>
+  <div id="loginView" class="view">
+    <div class="login-card">
+      <h2>🔐 Admin Login</h2>
+      <input type="email" id="email" placeholder="Email"/>
+      <input type="password" id="password" placeholder="Password"/>
+      <button id="loginBtn" class="btn3d orange">लॉगिन</button>
+      <p id="loginMsg" class="msg"></p>
+    </div>
+  </div>
+
+  <div id="dashView" class="view hidden">
+    <header class="dash-header">
+      <h1>📋 Admin Dashboard</h1>
+      <button id="logoutBtn" class="btn3d gray">लॉगआउट</button>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="holidays">अवकाश प्रबंधन</button>
+      <button class="tab" data-tab="notify">नोटिफिकेशन भेजें</button>
+      <button class="tab" data-tab="tokens">डिवाइस Tokens</button>
+    </nav>
+
+    <section id="tab-holidays" class="tab-content active">
+      <div class="form-row">
+        <input type="text" id="hName" placeholder="अवकाश का नाम"/>
+        <input type="date" id="hDate"/>
+        <button id="addHolidayBtn" class="btn3d green">➕ जोड़ें</button>
+      </div>
+      <table>
+        <thead><tr><th>नाम</th><th>तिथि</th><th>Action</th></tr></thead>
+        <tbody id="holidayList"></tbody>
+      </table>
+    </section>
+
+    <section id="tab-notify" class="tab-content">
+      <h3>📢 नोटिफिकेशन भेजें (सभी डिवाइस को)</h3>
+      <input type="text" id="notifTitle" placeholder="शीर्षक"/>
+      <textarea id="notifBody" placeholder="संदेश" rows="3"></textarea>
+      <button id="sendNotifBtn" class="btn3d orange">🚀 भेजें</button>
+      <p id="notifMsg" class="msg"></p>
+    </section>
+
+    <section id="tab-tokens" class="tab-content">
+      <h3>📱 रजिस्टर्ड डिवाइस</h3>
+      <p>कुल Tokens: <b id="tokenCount">0</b></p>
+      <button id="loadTokensBtn" class="btn3d gray">🔄 रिफ्रेश</button>
+      <ul id="tokenList" class="token-list"></ul>
+    </section>
+  </div>
+
+  <script type="module" src="admin.js"></script>
+</body>
+</html>
