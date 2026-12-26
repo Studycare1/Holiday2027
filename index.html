@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="theme-color" content="#1a4d8f"/>
+  <meta name="description" content="बिहार सरकार अवकाश तालिका 2027 - Notification PWA"/>
+  <title>बिहार अवकाश 2027</title>
+  <link rel="manifest" href="manifest.json"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <div class="bg-orbs">
+    <span class="orb orb1"></span>
+    <span class="orb orb2"></span>
+    <span class="orb orb3"></span>
+  </div>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <h1>बिहार अवकाश तालिका <span class="year">2027</span></h1>
+      <p>शिक्षा विभाग, बिहार पटना</p>
+      <div class="countdown" id="countdown">
+        <span id="cdText">अगला अवकाश लोड हो रहा है...</span>
+      </div>
+    </div>
+  </header>
+
+  <section class="controls">
+    <button id="installBtn" class="btn3d green" style="display:none;">📲 ऐप इंस्टॉल करें</button>
+    <button id="notifyBtn" class="btn3d orange">🔔 नोटिफिकेशन चालू करें</button>
+    <button id="testBtn" class="btn3d gray">🧪 टेस्ट नोटिफिकेशन</button>
+    <p id="status" class="status"></p>
+  </section>
+
+  <section class="searchbar">
+    <input type="text" id="searchInput" placeholder="🔍 अवकाश खोजें... (जैसे: होली, ईद, दिवस)"/>
+    <div class="chips">
+      <button class="chip active" data-filter="all">सभी</button>
+      <button class="chip" data-filter="upcoming">आने वाले</button>
+      <button class="chip" data-filter="done">बीत चुके</button>
+    </div>
+  </section>
+
+  <main>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>क्र.</th>
+            <th>अवकाश</th>
+            <th>तिथि</th>
+            <th>दिन</th>
+            <th>स्थिति</th>
+          </tr>
+        </thead>
+        <tbody id="holidayTable"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2027 बिहार सरकार | शिक्षा विभाग</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
