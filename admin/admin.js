@@ -92,5 +92,19 @@ document.getElementById("sendNotifBtn").addEventListener("click", async () => {
   const msg = document.getElementById("notifMsg");
   if (!title || !body) return alert("शीर्षक और संदेश भरें");
 
-  msg.textContent = "⚠️ Cloud Function URL सेट नहीं है। पहले deploy करें या Telegram विकल्प चुनें।";
+  try {
+    const res = await fetch("https://asia-south1-html-7283f.cloudfunctions.net/sendNotification", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ title, body })
+    });
+    const data = await res.json();
+    if (res.ok) {
+      msg.textContent = `✅ भेजा गया: ${data.sent}/${data.total} डिवाइस`;
+    } else {
+      msg.textContent = "⚠️ त्रुटि: " + (data.error || res.status);
+    }
+  } catch (e) {
+    msg.textContent = "❌ एरर: " + e.message;
+  }
 });
